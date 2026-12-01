@@ -24,6 +24,7 @@ class Source(StrEnum):
 
     INSEE_DECES = "insee_deces"
     SOCFACE = "socface"
+    ARCHIVES = "archives"  # registres des archives en ligne (Paris, Alsace…)
 
 
 class TypeActe(StrEnum):
@@ -33,6 +34,7 @@ class TypeActe(StrEnum):
     MARIAGE = "mariage"
     DECES = "deces"
     BAPTEME = "bapteme"
+    SEPULTURE = "sepulture"
     RECENSEMENT = "recensement"
     AUTRE = "autre"
 
@@ -70,9 +72,9 @@ Identifiant = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{32}$")]
 
 
 def _exiger_fuseau(valeur: datetime) -> datetime:
-    """Refuse les dates-heures naïves : l'horodatage d'ingestion doit être non ambigu."""
+    """Refuse les dates-heures naïves : un horodatage doit être non ambigu."""
     if valeur.tzinfo is None:
-        raise ValueError("ingested_at doit porter un fuseau horaire (UTC attendu)")
+        raise ValueError("la date-heure doit porter un fuseau horaire (UTC attendu)")
     return valeur
 
 

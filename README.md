@@ -40,6 +40,38 @@ Toutes les sources sont ramenées à deux tables, définies dans
 Les identifiants `acte_id` et `mention_id` sont des empreintes déterministes de la source et
 de la ligne d'origine. Réingérer un fichier redonne donc les mêmes identifiants.
 
+## Registre des sources (archives en ligne)
+
+Les actes transcrits depuis les archives en ligne (Paris, Alsace) sont stockés dans une base
+PostgreSQL locale, décrite par `src/doudoumil_search/sql/schema.sql`. Les modèles de validation
+correspondants sont dans `src/doudoumil_search/registre.py`.
+
+| table | contenu |
+|---|---|
+| `groupe_archives` | un registre : dépôt, cote, période, nombre de vues, URL officielle, licence consultée |
+| `acte` | un acte repéré sur une vue : numéro et URL de la vue, zone, type, date, lieu, langue |
+| `mention` | une personne citée dans l'acte, avec un score de confiance |
+| `personne_candidate` | un regroupement de mentions qui désignent probablement la même personne |
+| `lien_mention_personne` | le rattachement d'une mention à une personne : score et statut (proposé, validé, rejeté) |
+
+La base refuse tout acte sans lien vérifiable vers sa source. Un acte doit référencer son
+registre et porter un numéro de vue compris dans le registre, ainsi qu'une URL de vue en HTTPS
+hébergée sur le site du registre.
+
+Pour exécuter les tests du schéma, il faut PostgreSQL 16 ou plus, avec le client `psql`, et
+une base de test vide :
+
+```bash
+sudo apt install postgresql            # Ubuntu 24.04 fournit PostgreSQL 16
+sudo service postgresql start          # sous WSL, le service ne démarre pas tout seul
+sudo -u postgres createuser --createdb "$USER"
+createdb doudoumil_test
+export DOUDOUMIL_PG_TEST=postgresql:///doudoumil_test
+uv run pytest tests/test_schema_sql.py
+```
+
+Sans `DOUDOUMIL_PG_TEST`, ces tests sont ignorés.
+
 ## Couches de données
 
 Tout est écrit sous `data/`, qui n'est pas versionné :
@@ -64,6 +96,8 @@ uv run python -c "from doudoumil_search.schemas import SCHEMA_ACTES, SCHEMA_MENT
 src/doudoumil_search/
 ├── pivot.py        # modèle pivot (Acte, Mention) et fabriquer_id()
 ├── schemas.py      # schémas Parquet
+├── registre.py     # registre des sources : groupes d'archives, actes, mentions, personnes
+├── sql/schema.sql  # schéma PostgreSQL et contraintes de traçabilité
 ├── ingest/         # connecteurs INSEE décès, Socface
 ├── normalize/      # normalisation des noms et des lieux
 ├── search/         # moteur de recherche DuckDB
