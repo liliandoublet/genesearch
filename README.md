@@ -19,6 +19,9 @@ niveau de confiance, et chaque notice garde sa provenance (cote, vue, URL).
 uv sync
 ```
 
+Pour installer le projet sur un autre ordinateur (Git, PostgreSQL, base de test), voir
+[docs/installation-autre-pc.md](docs/installation-autre-pc.md).
+
 ## Vérifications
 
 ```bash
