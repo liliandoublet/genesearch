@@ -1,6 +1,6 @@
 # Jalon 0 : évaluation des sources, de la transcription et de la stack
 
-Recherche documentaire menée le 17/11/2026. Aucune ligne de code de production n'a été écrite.
+Recherche documentaire menée le 17/11/2026, volet juridique relu et corrigé le 29/12/2026 (§5, §7 et §10). Aucune ligne de code de production n'a été écrite.
 
 Niveaux de confiance utilisés :
 
@@ -107,13 +107,15 @@ Pourquoi le Bas-Rhin d'abord :
 
 - La liste des fonds exclus de la réutilisation massive, datée du 28/12/2021, comprend les **actes reconstitués (XVIe-1859)**, avec la mention « Le droit d'exclusivité appartient à FamilySearch ».
 - Liste : https://archives.paris.fr/image/303271/11814931?size=!800,800&region=full&format=pdf&download=1&crop=centre&realWidth=1240&realHeight=1754&force-inline
+- La page « Réutilisation » (§3, relue le 29/12/2026) va plus loin : elle exclut de la réutilisation, **sans condition de volume**, les fonds numérisés par des partenaires privés, dont ceux du partenariat FamilySearch approuvé par le Conseil de Paris des 20-22 novembre 2017. À clarifier par écrit ; d'ici là, ne pas utiliser ces actes.
+- La liste exclut aussi le fichier des électeurs de Paris (1860-1870), celui du département de la Seine (1921-1939), le fichier des successions déclarées (1858-1899) et les tables des successions (1791-1853).
 - La durée de l'exclusivité n'a pas été trouvée **[NV]**. Le CRPA (article L.325-3) plafonne à 15 ans les exclusivités liées à la numérisation de ressources culturelles **[V]** : https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000031366350/LEGISCTA000031367750/
 - Les **fichiers** alphabétiques de la reconstitution ne sont pas cités nommément dans cette liste **[NV]**.
 
 **Contradiction avec les CGU. [V]**
 
 - L'article 4 des CGU (https://archives.paris.fr/cgu) dit : « toute utilisation à des fins commerciales et publicitaires est strictement interdite ».
-- Ces CGU sont un gabarit générique de l'éditeur. Elles contredisent la délibération 2018 DAC 8G.
+- Ces CGU émanent de l'éditeur du site, la société 1 égal 2, et non des Archives. Elles contredisent la délibération 2018 DAC 8G.
 - Il faut une confirmation écrite des Archives.
 
 **Aucune redevance propre à l'usage commercial ou généalogique n'a été trouvée.** Le seul montant identifié est le forfait de 26 €/h.
@@ -423,9 +425,9 @@ Une variante hybride est probable : une HTR spécialisée produit le texte et le
 
 - Elle vise les **réutilisateurs**, y compris les sociétés de généalogie : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000023492921
 - Elle recommande de rendre impossible l'indexation par les moteurs de recherche des personnes nées depuis moins de 120 ans.
-- Elle juge qu'un accès restreint « ne peut constituer, par principe, une garantie suffisante ».
-- Elle interdit la réutilisation des données sensibles et des données d'infractions.
-- Elle demande d'occulter certaines mentions marginales : reconnaissance d'enfant naturel, adoption, révocation d'adoption, francisation, changement de sexe, « mort en déportation ».
+- Elle juge qu'un accès restreint « ne peut constituer, par principe, une garantie suffisante ». La phrase figure dans le passage sur l'indexation : une base privée cherchable par nom n'est donc pas dispensée de précautions.
+- Elle exclut la réutilisation commerciale des données sensibles, **y compris pour des personnes décédées**, dès lors que leur divulgation peut porter préjudice aux ayants droit. Elle exclut les données d'infractions et de condamnations sans cette condition.
+- Elle demande d'occulter certaines mentions marginales : reconnaissance d'enfant naturel, adoption, révocation d'adoption, francisation, changement de sexe, « mort en déportation ». Cela vaut aussi pour les personnes décédées, sous la même condition de préjudice.
 - Elle prévoit un droit de suppression sans condition pour les personnes vivantes.
 
 **Autorisation unique AU-029 (délibération 2012-113). [V]**
@@ -433,13 +435,15 @@ Une variante hybride est probable : une HTR spécialisée produit le texte et le
 - Elle s'adresse aux services d'archives : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000025753449
 - Selon la CNIL, les autorisations uniques « n'ont plus de valeur juridique à compter du 25 mai 2018 » : https://cnil.fr/fr/les-cadres-de-reference/anciennes-normes?page=6
 
+- Elle distingue la **mise en ligne** des actes et leur **indexation nominative** par l'outil de recherche interne du service, dont les délais sont plus longs : 120 ans pour les naissances, 100 ans pour les mariages, 75 ans pour les décès, 120 ans pour les autres archives (fiche CNIL, lue le 29/12/2026) **[V]** : https://www.cnil.fr/fr/archives-publiques-sur-internet-quelles-sont-les-donnees-personnelles-concernees
+
 **Aucun texte de loi ni de règlement lu n'impose aux réutilisateurs une règle générale de 120 ans.** Elle relève de la recommandation de la CNIL. C'est la justification documentée du réglage par défaut que tu as demandé.
 
-**Personnes décédées.** Les droits prévus par la loi Informatique et libertés s'éteignent au décès (article 84), sous réserve des directives post mortem (article 85) : https://www.legifrance.gouv.fr/codes/section_lc/JORFTEXT000000886460/LEGISCTA000037805115/
+**Personnes décédées.** Les droits prévus par la loi Informatique et libertés s'éteignent au décès (article 84), sous réserve des directives post mortem (article 85). Cela ne lève pas les exclusions de la délibération 2010-460 ci-dessus : https://www.legifrance.gouv.fr/codes/section_lc/JORFTEXT000000886460/LEGISCTA000037805115/
 
 **Conséquences pour la conception (à arrêter au jalon 1) :**
 
-- **Seuil configurable.** Avec le seuil par défaut de 120 ans, en 2026 :
+- **Seuil configurable.** *(Remplacé par des délais par type d'acte, voir §10.)* Avec le seuil par défaut de 120 ans, en 2026 :
   - seuls les actes de **1906 ou avant** sont affichables si le critère est la date de l'acte ;
   - si le critère est la date de naissance de chaque personne citée, un acte de 1906 peut encore citer un enfant né en 1906, qui atteint tout juste le seuil.
   - **Ma proposition** : appliquer le seuil à la date de naissance connue ou estimée de chaque mention, et se replier sur la date de l'acte quand elle est inconnue.
@@ -447,9 +451,9 @@ Une variante hybride est probable : une HTR spécialisée produit le texte et le
 - **Usage professionnel.** L'exemption « strictement personnelle ou domestique » (RGPD, article 2.2 c) ne semble pas applicable. Il faudra donc :
   - un registre des traitements ;
   - une base légale ;
-  - probablement une analyse d'impact, vu le volume.
+  - une analyse d'impact : nécessité incertaine pour une base privée non diffusée.
   
-  Ces points sont à faire valider (§7).
+  Le registre et la base légale sont précisés au §7.
 
 ---
 
@@ -460,17 +464,34 @@ Une variante hybride est probable : une HTR spécialisée produit le texte et le
 
 ---
 
-## 7. À faire valider par un avocat
+## 7. Questions juridiques : réponses au 29/12/2026
 
-1. **Exemption domestique.** Un outil interne utilisé par une seule personne, mais à des fins professionnelles, peut-il en bénéficier (RGPD, art. 2.2 c) ? Si non, quels sont la base légale, le registre et l'analyse d'impact requis ?
-2. **Portée de la délibération CNIL 2010-460 depuis le RGPD.** S'impose-t-elle encore, et comment l'appliquer à un outil non public, alors que la CNIL juge un accès restreint insuffisant « par principe » ?
-3. **Mentions marginales et données sensibles.** Quelle obligation de filtrage s'applique, et selon quels seuils : 100, 120 ou 150 ans ?
-4. **Paris : licence contre CGU.** Quelle valeur a l'article 4 des CGU (usage commercial interdit) face à la délibération 2018 DAC 8G ? Quel est le régime d'un téléchargement automatisé de moins de 10 000 vues ? La « déclaration de diffusion » est-elle requise pour un usage interne ?
-5. **Paris : exclusivité FamilySearch.** Quels sont sa durée, son terme et son périmètre exact ? Couvre-t-elle aussi les fichiers alphabétiques ?
-6. **Alsace : moissonnage.** Quelle est la portée de la licence nominative face aux protections techniques (Anubis, cookie d'acceptation) ? Est-ce que contourner une telle protection, même pour des données sous licence ouverte, constitue un risque ? Le pipeline ne le fera pas.
-7. **Données envoyées à un moteur de transcription tiers.** Quelles conséquences ont la licence concédée à READ-COOP sur le contenu (CGU Transkribus, § 6.2.2) et les conditions des fournisseurs de LLM ?
-8. **Mention de source.** Comment respecter l'article L.322-1 du CRPA et la Licence ouverte quand l'image est supprimée et que seuls le texte et le lien restent ?
-9. **Ouverture future.** Que faut-il prévoir avant tout usage commercial élargi ou toute ouverture au public, dont le site vitrine ?
+Cadre retenu : la base est privée, conservée sur disque et utilisée par une seule personne. Seuls les arbres généalogiques sont vendus. Ces réponses ne remplacent pas l'avis d'un avocat.
+
+Légifrance et EUR-Lex refusent les accès automatisés, et les sites des Archives d'Alsace n'étaient pas accessibles. Les points qui en dépendent sont marqués **[S]** ou **[NV]**.
+
+1. **Exemption domestique : non.** Elle est réservée à une activité « strictement personnelle ou domestique » (RGPD, art. 2.2 c) **[V]**.
+   - Registre des traitements : obligatoire, car le traitement n'est pas occasionnel (art. 30.5) **[V]**. Une réforme européenne relevant le seuil est en cours, publication non confirmée **[S]**.
+   - Base légale : intérêt légitime, « presque toujours » admis pour des données en open data selon la CNIL (https://www.cnil.fr/sites/default/files/2024-06/recommandations_reutilisateurs_donnees_publiees_sur_internet.pdf) **[V]**. La mise en balance est à écrire.
+   - Information : exception d'effort disproportionné (art. 14.5 b), à condition de rendre une information générale publique **[V]**.
+   - Analyse d'impact : **incertain**.
+2. **Délibération CNIL 2010-460 : non contraignante, mais à suivre.** Antérieure au RGPD, elle est toujours diffusée par la CNIL **[V]**. Elle vise les bases commerciales et les index nominatifs, et considère comme potentiellement vivante toute personne née depuis moins de 120 ans.
+3. **Mentions marginales et données sensibles : à exclure**, y compris pour des personnes décédées si leur divulgation peut nuire aux ayants droit (§5) **[V]**. La fiche AU-029 fixe 150 ans pour l'occultation des données sensibles en ligne **[V]**. La religion mentionnée dans les actes alsaciens de 1876 à 1919 est donc concernée.
+4. **Paris, à partir de 1860 : usage professionnel possible** sous Licence Ouverte (page « Réutilisation » et délibération 2018 DAC 8G) **[V]**.
+   - CGU contradictoires : confirmation écrite à demander.
+   - Téléchargement automatisé sous 10 000 vues : **incertain**. La page parle de documents « téléchargeables à l'unité » ; robots.txt ne l'interdit pas.
+   - Déclaration : demandée en cas de diffusion ou de publication, donc a priori pas pour la base privée. À clarifier pour un arbre remis à un client.
+5. **Paris, exclusivité FamilySearch : fonds exclus de la réutilisation** (§1.2) **[V]**. Durée, terme et sort des fichiers alphabétiques inconnus : la convention est à demander.
+6. **Alsace, moissonnage : possible sous conditions.** IIIF public, une requête toutes les 5 s, licence souscrite et accord écrit demandé avant de commencer.
+   - Contourner Anubis ou un captcha : **non**. Risque pénal (code pénal, art. 323-1) **[NV]**, et la CNIL demande d'exclure les sites qui s'opposent au moissonnage par robots.txt ou CAPTCHA (https://www.cnil.fr/fr/focus-interet-legitime-collecte-par-moissonnage) **[V]**.
+   - Une collectivité ne peut pas opposer son droit de producteur de base de données à la réutilisation (Conseil d'État, 8/02/2017, n° 389806, arrêt annulé et renvoyé à la CAA de Bordeaux) **[V]**.
+7. **Moteur de transcription tiers : sans objet**, la transcription restant locale (§10).
+8. **Mention de source : possible sans conserver l'image.** La Licence Ouverte 2.0 autorise les informations dérivées et exige la source et la date de mise à jour (https://github.com/etalab/licence-ouverte/blob/master/LO.md) **[V]**. Signaler que la transcription est automatique et non vérifiée. La mention doit figurer dans l'arbre remis au client.
+9. **Ouverture au public : non prévue.** À réexaminer entièrement si le projet change.
+
+**Autres départements.** Licence, redevance, accès technique et fonds exclus sont à vérifier un par un avant toute collecte. Certains prévoient une redevance pour l'usage commercial, par exemple le Lot-et-Garonne au-delà de 5 000 images **[S]**.
+
+**Restent à confirmer :** articles du CRPA sur les redevances (L.324-2) et les sanctions (L.326-1), article 323-1 du code pénal, nécessité d'une analyse d'impact.
 
 ---
 
@@ -482,7 +503,7 @@ Une variante hybride est probable : une HTR spécialisée produit le texte et le
 - **Volumes et formats.** Nombre total de vues par territoire. Poids moyen d'une image, donc nombre d'images par lot de 10 Go.
 - **Transcription.** CER réels sur nos fonds. Prix de Transkribus sur site. Cumul des remises Transkribus. Prix de Claude Haiku 5.5 à reconfirmer. Volume réel de tokens en sortie. Besoins en GPU d'une chaîne auto-hébergée.
 - **Hébergement.** Prix OVH (deux sources contradictoires). Besoins en mémoire d'OpenSearch. Modèle de concurrence de DuckDB.
-- **Juridique.** Statut actuel de la délibération CNIL 2010-460. Issue de l'affaire NotreFamille c/ Vienne après renvoi : seule la décision du Conseil d'État du 8/02/2017, n° 389806, est vérifiée (https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2017-02-08/389806). Numéros des arrêts de la CAA de Lyon dans l'affaire du Cantal.
+- **Juridique.** Points listés à la fin du §7. Issue de l'affaire NotreFamille c/ Vienne après renvoi : seule la décision du Conseil d'État du 8/02/2017, n° 389806, est vérifiée (https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2017-02-08/389806). Numéros des arrêts de la CAA de Lyon dans l'affaire du Cantal.
 
 ---
 
@@ -513,7 +534,7 @@ Le territoire est la France métropolitaine dans ses frontières de l'époque.
 - **Territoires absents des séries nationales.** L'Alsace-Moselle de 1869 à 1900, ainsi que la Savoie et Nice avant 1860, ne figurent pas dans les séries, alors que leurs actes existent aux archives. Cela représente environ 4 M d'actes de plus (estimation non vérifiée).
 - **Morts militaires de 1914-1918** (environ 1,3 M). Ils sont exclus des séries de l'INSEE ; leur transcription à l'état civil du domicile n'a pas été vérifiée.
 - **Avant 1670.** La couverture est faible : 31 % des années entre 1600 et 1667, moins de 10 % avant 1600 (Henry 1978).
-- **Règle des 120 ans.** Avec le réglage par défaut, l'état civil affichable s'arrête vers 1906. Cela représente environ 340 M d'actes, registres paroissiaux compris.
+- **Règle des 120 ans.** Avec un seuil unique de 120 ans, l'état civil affichable s'arrête vers 1906 (les délais du §10 vont plus loin pour les mariages et les décès). Cela représente environ 340 M d'actes, registres paroissiaux compris.
 
 ### 9.2 Recoupement par la numérisation
 
@@ -543,13 +564,15 @@ Ces hypothèses seront remplacées par une mesure réelle dès le premier lot.
   - **Stack (§4).** L'option A s'applique sur la machine de l'utilisateur : PostgreSQL dans Docker, site accessible uniquement sur la machine, sauvegardes chiffrées sur disque externe, accès distant éventuel par VPN auto-hébergé. L'hébergement distant, les bases managées et Cloudflare Access sont abandonnés.
   - **Transcription (§3.3).** Seule la chaîne auto-hébergée (Kraken, PyLaia ou TrOCR) reste candidate. Transkribus et les API LLM sont abandonnés. Le matériel disponible est une NVIDIA RTX 3060 Ti avec 8 Go de mémoire vidéo.
 - **Objectif confirmé.** Le moteur de recherche interne, du type de Filae, porte uniquement sur les archives indexées par le pipeline. Chaque résultat garde le lien web vers sa source officielle.
-- **17/11/2026 : délais de diffusion par type d'acte.** Le seuil unique de 120 ans prévu dans le brief est remplacé par des délais qui suivent la logique des archives publiques. Par défaut, un acte n'est affiché que si son ancienneté atteint le délai de son type. Les délais restent configurables, et le filtre sera appliqué au jalon 6.
+- **29/12/2026 : délais par type d'acte.** Ils remplacent le seuil unique de 120 ans du brief et la grille du 17/11/2026 (100, 75, 25 et 100 ans). Cette grille reprenait les délais de *mise en ligne* de l'AU-029, alors que la base est un *index nominatif*, pour lequel la CNIL retient des délais plus longs. Par défaut, un acte n'est affiché que si son ancienneté atteint le délai de son type. Les délais restent configurables, et le filtre sera appliqué au jalon 6.
 
-  | Type d'acte | Délai par défaut | Fondement |
-  |---|---|---|
-  | Naissance, baptême | 100 ans | Délibération CNIL 2012-113 (« AU-029 ») : publication à 75 ans avec occultation des mentions marginales jusqu'à 100 ans. Comme les mentions marginales sont conservées, le délai retenu est de 100 ans. https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000025753449 |
-  | Mariage | 75 ans | Code du patrimoine, art. L.213-2, 4° e (https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043887707) et AU-029 |
-  | Décès, sépulture | 25 ans | AU-029 pour la mise en ligne. Les actes de décès sont communicables immédiatement en application de l'article L.213-1. |
-  | Recensement | 100 ans | AU-029, catégorie « autres archives ». Aucune règle propre aux listes nominatives n'a été vérifiée **[NV]**. |
+  | Type d'acte | Ancien délai | Délai par défaut | Dernière année affichable en 2026 |
+  |---|---|---|---|
+  | Naissance, baptême | 100 ans | **120 ans** | 1906 |
+  | Mariage | 75 ans | **100 ans** | 1926 |
+  | Décès, sépulture | 25 ans | **75 ans** | 1951 |
+  | Recensement | 100 ans | **120 ans** | 1906 |
 
-  L'autorisation unique AU-029 n'a plus de valeur juridique depuis le 25/05/2018. La CNIL la maintient comme référence de bonnes pratiques. La recommandation CNIL 2010-460, qui fixe 120 ans pour l'indexation, figure dans les questions à faire valider par un avocat (§7, question 2).
+  - **Fondement :** délais d'indexation nominative de l'AU-029 (délibération CNIL 2012-113), d'après la fiche de la CNIL citée au §5. Ils courent à compter de la clôture du registre, ou de la date du document pour le recensement, classé dans les « autres archives publiques ».
+  - **Portée :** l'AU-029 s'adressait aux services d'archives et n'a plus de valeur juridique depuis le 25/05/2018. Ces délais sont un choix de prudence, pas une obligation.
+  - **Complément :** les données sensibles et les mentions marginales listées au §5 sont exclues de l'index quel que soit l'âge de l'acte.
