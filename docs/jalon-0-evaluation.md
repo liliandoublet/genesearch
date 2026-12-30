@@ -148,7 +148,7 @@ Pourquoi le Bas-Rhin d'abord :
 **Effet probable sur la transcription (mon analyse) :**
 
 - **Mise en page.** Ce sont des registres manuscrits en pleine page, avec deux pages par vue et plusieurs actes par page. Il faut donc **segmenter les actes** avant d'extraire les champs. Le nom et le numéro portés en marge aident à repérer les actes.
-- **Mentions marginales.** Certaines relèvent des catégories que la CNIL demande d'occulter : reconnaissance, adoption, francisation, changement de sexe, « mort en déportation » (voir §5). Il faut les détecter et les filtrer.
+- **Mentions marginales.** Certaines relèvent des catégories que la CNIL demande d'occulter : reconnaissance, adoption, francisation, changement de sexe, « mort en déportation » (voir §5). Elles sont conservées telles quelles (décision du 30/12/2026, §10).
 - **Écriture.** Elle est cursive française administrative et relativement régulière. Les tables décennales ont des en-têtes imprimés et des colonnes, ce qui les rend plus faciles à structurer.
 - **Référence la plus proche.** Le jeu M-POPP (mariages de Paris et de sa banlieue, 1880-1940) donne un taux d'erreur par caractère (CER) de 6,57 % sur le manuscrit et un F1 d'extraction de 73,51 % : https://arxiv.org/html/2404.19329
   - Autrement dit, environ un champ sur quatre serait faux ou manquant sans relecture. C'est l'ordre de grandeur à attendre avant le contrôle du jalon 4.
@@ -447,7 +447,7 @@ Une variante hybride est probable : une HTR spécialisée produit le texte et le
   - seuls les actes de **1906 ou avant** sont affichables si le critère est la date de l'acte ;
   - si le critère est la date de naissance de chaque personne citée, un acte de 1906 peut encore citer un enfant né en 1906, qui atteint tout juste le seuil.
   - **Ma proposition** : appliquer le seuil à la date de naissance connue ou estimée de chaque mention, et se replier sur la date de l'acte quand elle est inconnue.
-- **Mentions marginales.** Les catégories sensibles doivent être détectées et exclues de l'index dès la transcription, et non simplement masquées à l'affichage.
+- **Mentions marginales.** *(Exclusion abandonnée le 30/12/2026 : actes conservés tels quels, voir §10.)*
 - **Usage professionnel.** L'exemption « strictement personnelle ou domestique » (RGPD, article 2.2 c) ne semble pas applicable. Il faudra donc :
   - un registre des traitements ;
   - une base légale ;
@@ -476,7 +476,7 @@ Légifrance et EUR-Lex refusent les accès automatisés, et les sites des Archiv
    - Information : exception d'effort disproportionné (art. 14.5 b), à condition de rendre une information générale publique **[V]**.
    - Analyse d'impact : **incertain**.
 2. **Délibération CNIL 2010-460 : non contraignante, mais à suivre.** Antérieure au RGPD, elle est toujours diffusée par la CNIL **[V]**. Elle vise les bases commerciales et les index nominatifs, et considère comme potentiellement vivante toute personne née depuis moins de 120 ans.
-3. **Mentions marginales et données sensibles : à exclure**, y compris pour des personnes décédées si leur divulgation peut nuire aux ayants droit (§5) **[V]**. La fiche AU-029 fixe 150 ans pour l'occultation des données sensibles en ligne **[V]**. La religion mentionnée dans les actes alsaciens de 1876 à 1919 est donc concernée ; elle est néanmoins conservée telle quelle (décision du 30/12/2026, §10).
+3. **Mentions marginales et données sensibles : exclusion recommandée par la CNIL**, y compris pour des personnes décédées si leur divulgation peut nuire aux ayants droit (§5) **[V]**. La fiche AU-029 fixe 150 ans pour l'occultation des données sensibles en ligne **[V]**. La religion mentionnée dans les actes alsaciens de 1876 à 1919 est donc concernée. **Décision du 30/12/2026 : tout est conservé tel quel dans la base privée (§10).**
 4. **Paris, à partir de 1860 : usage professionnel possible** sous Licence Ouverte (page « Réutilisation » et délibération 2018 DAC 8G) **[V]**.
    - CGU contradictoires : confirmation écrite à demander.
    - Téléchargement automatisé sous 10 000 vues : **incertain**. La page parle de documents « téléchargeables à l'unité » ; robots.txt ne l'interdit pas.
@@ -575,6 +575,7 @@ Ces hypothèses seront remplacées par une mesure réelle dès le premier lot.
 
   - **Fondement :** délais d'indexation nominative de l'AU-029 (délibération CNIL 2012-113), d'après la fiche de la CNIL citée au §5. Ils courent à compter de la clôture du registre, ou de la date du document pour le recensement, classé dans les « autres archives publiques ».
   - **Portée :** l'AU-029 s'adressait aux services d'archives et n'a plus de valeur juridique depuis le 25/05/2018. Ces délais sont un choix de prudence, pas une obligation.
-  - **Complément :** les données sensibles et les mentions marginales listées au §5 sont exclues de l'index quel que soit l'âge de l'acte, sauf la religion (décision suivante).
-- **30/12/2026 : registres paroissiaux conservés, religion laissée telle quelle.** Les registres paroissiaux restent dans le périmètre. La religion mentionnée dans un acte est transcrite comme le reste du texte : ni filtre, ni masquage, ni champ dédié.
-  - **Écart assumé :** la délibération CNIL 2010-460, non contraignante, recommande d'occulter cette donnée avant une réutilisation commerciale si sa divulgation peut nuire aux ayants droit (§5). Le risque est très faible pour les registres d'avant 1792. Il est plus sensible pour les actes alsaciens de 1876 à 1919, à garder en tête avant de reprendre cette mention dans un arbre vendu.
+- **30/12/2026 : actes conservés tels quels, avec toutes leurs données.** Les registres paroissiaux restent dans le périmètre. Chaque acte est transcrit en entier dans la base privée, y compris la religion, les mentions marginales et les autres données sensibles : ni filtre, ni masquage. Les délais par type d'acte ci-dessus restent appliqués.
+  - **Écart assumé :** la délibération CNIL 2010-460, non contraignante, recommande d'occulter ces données avant une réutilisation commerciale (§5).
+  - **Limite :** pour une personne encore vivante, les articles 9 et 10 du RGPD (données sensibles, condamnations) restent obligatoires. Les délais écartent presque tous ces cas, mais pas les personnes vivantes citées dans l'acte d'un tiers.
+  - **Arbre vendu :** le contenu repris dans un arbre se décide au cas par cas ; c'est là que ces données sortent de la base privée.
