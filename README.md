@@ -75,6 +75,41 @@ uv run pytest tests/test_schema_sql.py
 
 Sans `DOUDOUMIL_PG_TEST`, ces tests sont ignorés.
 
+## Collecte des vues (jalon 2)
+
+La collecte lit le manifeste IIIF d'un registre, puis télécharge ses vues. Elle fonctionne avec
+le site des Archives d'Alsace à Strasbourg (`archives67.alsace.eu`).
+
+Décrire un registre, sans télécharger d'image :
+
+```bash
+uv run python -m doudoumil_search.collecte registre https://archives67.alsace.eu/ark:/78665/2023531/manifest
+```
+
+Télécharger des vues demande un **accord écrit du service d'archives**, à enregistrer dans
+`data/accords.toml`. Sans accord en vigueur, la commande s'arrête avant toute requête.
+
+```toml
+["archives67.alsace.eu"]
+recu_le = 2027-01-15
+reference = "Courriel des Archives d'Alsace du 15/01/2027"
+contact = "adresse@exemple.fr"   # transmise au site avec chaque requête
+vues_max = 10000                 # total autorisé sur ce site
+intervalle_s = 5
+expire_le = 2027-12-31           # facultatif
+```
+
+```bash
+uv run python -m doudoumil_search.collecte vues --vues 1-9 https://archives67.alsace.eu/ark:/78665/2023531/manifest
+```
+
+- Au moins 5 secondes séparent deux requêtes, plus si robots.txt ou l'accord le demande. Ne
+  lancer qu'une collecte à la fois.
+- Un refus du site (code 403, 429, 503, redirection, page anti-robot) arrête la collecte.
+- Une collecte interrompue reprend où elle en était. Le journal `journal.jsonl` garde le lien
+  permanent de chaque vue : l'image peut être supprimée après transcription.
+- La collecte s'arrête quand 10 Go d'images sont présents sur le disque.
+
 ## Couches de données
 
 Tout est écrit sous `data/`, qui n'est pas versionné :
@@ -101,6 +136,7 @@ src/doudoumil_search/
 ├── schemas.py      # schémas Parquet
 ├── registre.py     # registre des sources : groupes d'archives, actes, mentions, personnes
 ├── sql/schema.sql  # schéma PostgreSQL et contraintes de traçabilité
+├── collecte/       # vues des registres en ligne : manifeste IIIF, accords, téléchargement
 ├── ingest/         # connecteurs INSEE décès, Socface
 ├── normalize/      # normalisation des noms et des lieux
 ├── search/         # moteur de recherche DuckDB

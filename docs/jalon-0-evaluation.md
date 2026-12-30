@@ -466,6 +466,8 @@ Une variante hybride est probable : une HTR spécialisée produit le texte et le
 
 ## 7. Questions juridiques : réponses au 29/12/2026
 
+Le cadre national et les fiches de 43 départements sont dans `cadre-juridique-par-departement.docx` (18/11/2026), qui a lu sur Légifrance plusieurs articles cités ici. Les délais d'affichage de sa section 2.5 sont remplacés par ceux du §10.
+
 Cadre retenu : la base est privée, conservée sur disque et utilisée par une seule personne. Seuls les arbres généalogiques sont vendus. Ces réponses ne remplacent pas l'avis d'un avocat.
 
 Légifrance et EUR-Lex refusent les accès automatisés, et les sites des Archives d'Alsace n'étaient pas accessibles. Les points qui en dépendent sont marqués **[S]** ou **[NV]**.
@@ -489,9 +491,9 @@ Légifrance et EUR-Lex refusent les accès automatisés, et les sites des Archiv
 8. **Mention de source : possible sans conserver l'image.** La Licence Ouverte 2.0 autorise les informations dérivées et exige la source et la date de mise à jour (https://github.com/etalab/licence-ouverte/blob/master/LO.md) **[V]**. Signaler que la transcription est automatique et non vérifiée. La mention doit figurer dans l'arbre remis au client.
 9. **Ouverture au public : non prévue.** À réexaminer entièrement si le projet change.
 
-**Autres départements.** Licence, redevance, accès technique et fonds exclus sont à vérifier un par un avant toute collecte. Certains prévoient une redevance pour l'usage commercial, par exemple le Lot-et-Garonne au-delà de 5 000 images **[S]**.
+**Autres départements.** Licence, redevance, accès technique et fonds exclus sont à vérifier un par un avant toute collecte, en partant de `cadre-juridique-par-departement.docx`. Certains prévoient une redevance pour l'usage commercial, par exemple le Lot-et-Garonne au-delà de 5 000 images **[S]**.
 
-**Restent à confirmer :** articles du CRPA sur les redevances (L.324-2) et les sanctions (L.326-1), article 323-1 du code pénal, nécessité d'une analyse d'impact.
+**Restent à confirmer :** article L.326-1 du CRPA sur les sanctions (l'article L.324-2 sur les redevances a été lu le 18/11/2026), article 323-1 du code pénal, nécessité d'une analyse d'impact.
 
 ---
 
