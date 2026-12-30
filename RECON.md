@@ -262,3 +262,45 @@ Les 20 mêmes images ont été retéléchargées, transcrites avec et sans déco
 - Noms relevés à l'œil sur 5 vues avant de lire le nouveau texte, sans relecture par un paléographe. Seuls les noms bien lisibles sont comptés : le score réel est sans doute plus bas.
 - Le rapprochement approximatif se trompe dans environ 5 % des cas (10 faux sur 186 noms absents de la page).
 - **La limite est donc le modèle de lecture**, à comparer avec d'autres en M3.
+
+---
+
+## 7. Comparaison des modèles de lecture (30/12/2026)
+
+Cinq vues (19 actes), les mêmes 51 noms qu'en 6.4, plus 58 âges et métiers manuscrits relevés sur les images [P].
+
+| mesure | ManuMcFondue (actuel) | LECTAUREP | Teklia DAI-CReTDHI |
+|---|---|---|---|
+| noms exacts | 22 / 51 | 3 / 51 | **27 / 51** |
+| noms approchants (≥ 0,75) | 38 / 51 | 22 / 51 | **43 / 51** |
+| faux rapprochements | 10 / 186 | 8 / 186 | **3 / 186** |
+| âges et métiers justes | 13 / 58 | 2 / 58 | **56 / 58** |
+| mots du formulaire | 44 / 105 | 27 / 105 | 104 / 105 |
+| durée sur 4 cœurs, sans GPU | ~40 s par vue | ~40 s par vue | ~195 s **par acte** |
+
+ManuMcFondue et Teklia réunis : 32 noms exacts et 47 approchants sur 51.
+
+### 7.1 Le modèle Teklia
+
+- [RecordGold-ATR](https://huggingface.co/Teklia/Qwen2.5-VL-7B-DAI-CReTDHI-RecordGold-ATR) : Qwen2.5-VL 7B spécialisé sur environ 38 000 actes paroissiaux français du XVIe au XVIIIe siècle. Sa fiche annonce 9,24 % de caractères faux, contre 16,31 % pour Gemini 3.0 Pro et 20,15 % pour Claude Opus 4.5 [S].
+- [Record-Detection](https://huggingface.co/Teklia/YOLOv26-DAI-CReTDHI-Record-Detection) : détecte les actes sur une double page. 19 actes trouvés sur 19 en 7 s par vue, mais la marge gauche est parfois rognée ; les cadres ont été élargis avant lecture.
+
+### 7.2 Ses erreurs sont crédibles, donc dangereuses
+
+- Jetter et Sutter, deux familles, deviennent toutes deux « Beller » sur le même acte.
+- « courant » devient « nivose » ou « ventous » : le modèle connaît surtout des registres plus anciens.
+- « Mort le 16 mars 1833 » devient 1839 ; un veuvage daté du 14 avril 1829 devient « domiciliée depuis quatorze ans ».
+- Il ne donne aucun score de confiance par mot dans cet essai.
+
+Conséquence : garder les deux lectures dans l'index, et ne jamais présenter un nom ou une date sans le lien vers l'image.
+
+### 7.3 Limites de l'essai
+
+- Vérité relevée par une seule personne, sur les noms bien lisibles, dans deux registres seulement.
+- Teklia a lu des actes isolés, avec l'année et la commune fournies, en version compressée 8 bits. Les modèles Kraken ont lu des demi-vues entières.
+- McCATMuS n'a pas été testé : Zenodo a refusé le téléchargement (HTTP 429) à chaque essai.
+- Autre piste, non testée : une [étude de 2026](https://www.researchsquare.com/article/rs-9353651/v1) (prépublication) sur 370 actes de décès français donne 3,5 % d'erreur à GPT-4o, 6,0 % à Qwen3-VL 30B et 29,5 % à Transkribus [S].
+
+### 7.4 Incident
+
+`archives67.alsace.eu` a répondu 503 à quatre requêtes espacées sur robots.txt, à 12 h 46 UTC. Le client s'est arrêté seul. L'essai a utilisé les images déjà préparées en 6.4.
