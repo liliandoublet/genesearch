@@ -476,7 +476,7 @@ Légifrance et EUR-Lex refusent les accès automatisés, et les sites des Archiv
    - Information : exception d'effort disproportionné (art. 14.5 b), à condition de rendre une information générale publique **[V]**.
    - Analyse d'impact : **incertain**.
 2. **Délibération CNIL 2010-460 : non contraignante, mais à suivre.** Antérieure au RGPD, elle est toujours diffusée par la CNIL **[V]**. Elle vise les bases commerciales et les index nominatifs, et considère comme potentiellement vivante toute personne née depuis moins de 120 ans.
-3. **Mentions marginales et données sensibles : à exclure**, y compris pour des personnes décédées si leur divulgation peut nuire aux ayants droit (§5) **[V]**. La fiche AU-029 fixe 150 ans pour l'occultation des données sensibles en ligne **[V]**. La religion mentionnée dans les actes alsaciens de 1876 à 1919 est donc concernée.
+3. **Mentions marginales et données sensibles : à exclure**, y compris pour des personnes décédées si leur divulgation peut nuire aux ayants droit (§5) **[V]**. La fiche AU-029 fixe 150 ans pour l'occultation des données sensibles en ligne **[V]**. La religion mentionnée dans les actes alsaciens de 1876 à 1919 est donc concernée ; elle est néanmoins conservée telle quelle (décision du 30/12/2026, §10).
 4. **Paris, à partir de 1860 : usage professionnel possible** sous Licence Ouverte (page « Réutilisation » et délibération 2018 DAC 8G) **[V]**.
    - CGU contradictoires : confirmation écrite à demander.
    - Téléchargement automatisé sous 10 000 vues : **incertain**. La page parle de documents « téléchargeables à l'unité » ; robots.txt ne l'interdit pas.
@@ -575,4 +575,6 @@ Ces hypothèses seront remplacées par une mesure réelle dès le premier lot.
 
   - **Fondement :** délais d'indexation nominative de l'AU-029 (délibération CNIL 2012-113), d'après la fiche de la CNIL citée au §5. Ils courent à compter de la clôture du registre, ou de la date du document pour le recensement, classé dans les « autres archives publiques ».
   - **Portée :** l'AU-029 s'adressait aux services d'archives et n'a plus de valeur juridique depuis le 25/05/2018. Ces délais sont un choix de prudence, pas une obligation.
-  - **Complément :** les données sensibles et les mentions marginales listées au §5 sont exclues de l'index quel que soit l'âge de l'acte.
+  - **Complément :** les données sensibles et les mentions marginales listées au §5 sont exclues de l'index quel que soit l'âge de l'acte, sauf la religion (décision suivante).
+- **30/12/2026 : registres paroissiaux conservés, religion laissée telle quelle.** Les registres paroissiaux restent dans le périmètre. La religion mentionnée dans un acte est transcrite comme le reste du texte : ni filtre, ni masquage, ni champ dédié.
+  - **Écart assumé :** la délibération CNIL 2010-460, non contraignante, recommande d'occulter cette donnée avant une réutilisation commerciale si sa divulgation peut nuire aux ayants droit (§5). Le risque est très faible pour les registres d'avant 1792. Il est plus sensible pour les actes alsaciens de 1876 à 1919, à garder en tête avant de reprendre cette mention dans un arbre vendu.
