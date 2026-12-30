@@ -99,8 +99,8 @@ L'image a été ouverte et regardée : première page du registre des décès de
 - **`full/max`, pas `full/full`.** Le manifeste annonce Image API 2, mais `info.json` répond en API 3, où `full` n'existe plus comme taille. Se fier à `info.json`.
 - **Le lien direct du manifeste est à éviter.** `resource.@id` pointe vers `/archive/download?file=…/data/…`, et `/data/` est interdit par robots.txt. Passer par `service.@id`.
 - **`info.json` est servi en `text/html`.** Ne pas valider sur le Content-Type.
-- **Aucune cote dans le manifeste.** Il donne le lieu, le contexte (dont le type, « Décès »), les dates et le nombre de vues. La clé `(dept, cote, page)` demande donc de trouver la cote ailleurs, ou d'utiliser l'ARK.
-- **Énumération des registres : non résolue.** robots.txt interdit les pages de recherche et de résultats avec paramètres. Le sitemap y est cité en commentaire, non testé.
+- **Cote parfois absente du manifeste.** Constat de M0 corrigé en M1 : elle est vide pour l'état civil annuel, présente pour le paroissial. Voir §5.
+- **Énumération des registres : non résolue.** robots.txt interdit les pages de recherche et de résultats avec paramètres. Le sitemap, cité en commentaire, est derrière Anubis (testé en M1).
 
 ### 2.3 Règles d'accès
 
@@ -132,3 +132,77 @@ L'image a été ouverte et regardée : première page du registre des décès de
       redevance: false
       rate: 0.2               # Crawl-delay: 5
       adapter: iiif
+
+---
+
+## 5. Jalon M1, tâche 1a : clé d'identification du Bas-Rhin
+
+Relevé du 30/12/2026. Neuf ARK testés : celui de M0 et huit trouvés dans un moteur de recherche. Aucun n'a été deviné. Huit ont des images (630 vues).
+
+### 5.1 Clé retenue
+
+    clé registre : ark:/78665/2023531          (l'ARK de la notice)
+    clé page     : (67, "ark:/78665/2023531", 1)
+
+- `page` est le numéro du canvas dans le manifeste, à partir de 1.
+- Contrainte SQLite proposée : `UNIQUE (dept, ark, page)`, et non `UNIQUE (dept, cote, page)`.
+- La cote officielle devient une **donnée descriptive**, qui peut être vide.
+- Le nom du fichier image (`FRAD067_0098NUM97001010_1`) est conservé pour contrôler les doublons et les changements.
+
+### 5.2 Les trois sources du brief
+
+| Source | Résultat |
+|---|---|
+| 1. `label` du manifeste et des canvas | **Insuffisant.** Contient la cote pour 4 notices sur 8, sinon seulement l'année (« 1810 - (1810) »). Le même constat vaut pour `ligeoClasseur.unitid`, le champ structuré à utiliser. Canvas : « Image 1 sur 9 ». |
+| 2. URL du manifeste (ARK) | **Retenue.** |
+| 3. data.gouv.fr | **Rien d'exploitable.** Les Archives d'Alsace n'y publient que les monuments de 1870. La [liste nationale des inventaires](https://www.data.gouv.fr/datasets/6aaa72e824ad794c370ddca4) a 205 lignes pour le Bas-Rhin : aucune cote 3 E ou 4 E, aucun ARK. |
+
+### 5.3 Pourquoi pas la cote officielle
+
+| ARK | Commune, type, dates | Cote (`unitid`) | Lot d'images | Vues |
+|---|---|---|---|---|
+| 2104746 | Surbourg, mariages, 1732-1778 | `3 E 487 /9` | 48700080 | 289 |
+| 1996795 | Lingolsheim, BMS, 1750-1789 | `3 E 267 /10` | 26700080 | 84 |
+| 2106159 | Thanvillé, BMS, 1717-1755 | `3 E 490 /1` | 49000010 | 154 |
+| 2004611 | Mattstall, table décennale, 1893-1902 | `4 E 900 /16` | 28400201 | 4 |
+| 2072646 | Saint-Nabor, décès, 1855 | vide (`4 E 428 /6` dans « Contexte ») | 42802890 | 7 |
+| 2023531 | Niederbetschdorf, décès, 1810 | vide | 97001010 | 9 |
+| 2105075 | Surbourg, mariages, 1887 | vide | 48704340 | 9 |
+| 2099051 | Strasbourg, naissances, 1831 | vide | 48214000 | 74 |
+
+- **Absente** pour les 4 registres annuels d'état civil testés.
+- **Non unique.** `4 E 428 /6` est le niveau parent de la notice annuelle 1855. `4 E 900 /16` est la table du canton de Woerth, rangée sous Mattstall : d'autres communes du canton ont probablement la même cote [H]. Avec `(dept, cote, page)`, leurs pages 1 entreraient en collision.
+
+### 5.4 Pourquoi pas le numéro de lot d'images
+
+Un lien indexé associe l'ARK 1996795 (Lingolsheim) à l'image `FRAD067_0098NUM32404760_20`. Cette image existe, mais le manifeste actuel ne contient que le lot 26700080. Lien erroné ou réindexation : je ne peux pas trancher. Le lien ARK → lot n'est donc pas une base sûre.
+
+### 5.5 Preuves et limites
+
+**Unicité**
+- [P] Un ARK correspond à une seule notice (`notice_id`) dans les 8 cas.
+- [P] Aucune image n'est partagée entre deux ARK, sur 630.
+- [P] Les canvas sont numérotés de 1 à n sans trou, et ce numéro égale le suffixe du fichier, dans les 8 cas.
+
+**Stabilité**
+- [P] Le permalien de l'ARK 2023531 relevé le 17/11/2026 (`docs/jalon-0-evaluation.md`) est identique le 30/12/2026.
+- [P] Les 8 ARK venus du moteur de recherche mènent toujours à la notice annoncée.
+- ARK est un identifiant conçu pour être pérenne, attribué par l'institution (autorité 78665).
+
+**Limites**
+- Échantillon de 8 registres, choisis par un moteur de recherche et non tirés au hasard.
+- Recul de 43 jours seulement. Le site date du 13/11/2025 et les liens de l'ancien site ne redirigent pas [S].
+- L'ordre des vues pourrait changer si un registre est renumérisé. D'où le nom de fichier et le SHA-256 conservés : un écart sur une page connue doit être signalé, pas écrasé.
+
+### 5.6 Pour l'adaptateur
+
+- **Type d'acte** : dans `label` pour le paroissial et les tables, dans « Contexte » pour l'état civil annuel. Un registre BMS mélange baptêmes, mariages et sépultures : `type: paroissial`.
+- **Notice sans images.** L'ARK 2072720 (décès 1933-1942) renvoie du **HTML en 200** à la place du manifeste. Contrôler que la réponse est bien un manifeste JSON.
+- **Dimensions.** Celles du canvas sont souvent fausses (celles de la première vue, recopiées). Utiliser `images[0].resource` ou `info.json`.
+
+### 5.7 Énumération : toujours ouverte
+
+- Notices HTML et sitemap sont derrière Anubis. L'inventaire data.gouv.fr ne donne rien.
+- L'URL `/manifest` d'une notice sans images renvoie la page HTML sans défi. S'en servir pour parcourir l'arborescence reviendrait à passer par une faille d'Anubis : exclu.
+- **Pour M1, ce n'est pas bloquant** : les ARK ci-dessus suffisent aux 20 pages sur 2 registres.
+- **Pour un lot de masse, ça l'est.** Il faut demander aux Archives d'Alsace la liste des ARK (export EAD ou CSV), avec l'accord écrit déjà recommandé.
