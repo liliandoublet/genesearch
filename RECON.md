@@ -69,7 +69,7 @@ La page cite « l'indexation des fonds, la constitution de bases de données » 
 
 ### 1.5 Couverture en ligne
 
-[P] Registres paroissiaux depuis 1541 (Artas). État civil : Grenoble et La Tour-du-Pin jusqu'en 1902, Saint-Marcellin jusqu'en 1896 (commune de Saint-Marcellin : 1892), Vienne jusqu'en 1906. Une partie de l'état civil de la ville de Grenoble est sur le site des archives municipales.
+[P] Registres paroissiaux : le plus ancien du département remonte à 1541 (Artas), sa mise en ligne n'est pas précisée. État civil : Grenoble et La Tour-du-Pin jusqu'en 1902, Saint-Marcellin jusqu'en 1896 (commune de Saint-Marcellin : 1892), Vienne jusqu'en 1906. Une partie de l'état civil de la ville de Grenoble est sur le site des archives municipales.
 
 [S] Le recensement de 1946 serait en ligne. Il est plus récent que le délai de 100 ans retenu par le projet le 17/11/2026.
 
@@ -82,7 +82,7 @@ La page cite « l'indexation des fonds, la constitution de bases de données » 
 
 ## 2. Repli : Bas-Rhin (67)
 
-Six requêtes au total sur `archives67.alsace.eu`. La toute première, sur robots.txt avec le User-Agent par défaut de `curl`, a reçu un 403 ; les suivantes, avec un User-Agent explicite, sont passées.
+Cinq requêtes au total sur `archives67.alsace.eu`. La toute première, sur robots.txt avec le User-Agent par défaut de `curl`, a reçu un 403 ; les suivantes, avec un User-Agent explicite, sont passées.
 
 ### 2.1 Chaîne prouvée [P]
 
