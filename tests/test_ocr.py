@@ -106,7 +106,7 @@ def test_kraken_lance_sur_l_image_pretraitee(
     faux = tmp_path / "kraken"
     faux.write_text(
         f'#!/bin/sh\necho "$@" > {tmp_path}/appel\ncp {tmp_path}/alto.xml "$4"\n'
-        'echo "Polygonizer failed on line 0" >&2\n',
+        'echo "Polygonizer failed on line 0"\n',
         encoding="utf-8",
     )
     faux.chmod(faux.stat().st_mode | stat.S_IXUSR)

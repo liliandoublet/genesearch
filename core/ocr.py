@@ -174,9 +174,11 @@ def _executer(commande: list[str]) -> str:
         raise MoteurAbsent(f"{commande[0]} n'est pas installé") from erreur
     except subprocess.TimeoutExpired as erreur:
         raise ErreurOcr(f"{commande[0]} : délai dépassé") from erreur
-    # Kraken saute une ligne dont le contour est invalide et lit le reste de la page.
-    if perdues := resultat.stderr.count("Polygonizer failed"):
+    # Kraken écrit ses avertissements sur la sortie standard.
+    sortie = resultat.stdout + resultat.stderr
+    # Il saute une ligne dont le contour est invalide et lit le reste de la page.
+    if perdues := sortie.count("Polygonizer failed"):
         journal.warning("%s : %d ligne(s) ignorée(s), contour invalide", commande[0], perdues)
     if resultat.returncode != 0:
-        raise ErreurOcr(f"{commande[0]} : {resultat.stderr.strip()[-500:]}")
+        raise ErreurOcr(f"{commande[0]} : {sortie.strip()[-500:]}")
     return resultat.stdout
