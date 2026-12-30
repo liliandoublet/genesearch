@@ -214,3 +214,34 @@ Un lien indexé associe l'ARK 1996795 (Lingolsheim) à l'image `FRAD067_0098NUM3
 - Repère du jalon 0 pour l'Alsace : allemand surtout de 1793 à 1810 et de 1871 à 1919, français de 1810 à 1871, latin ou allemand dans les registres paroissiaux avant 1793.
 - Le routage par type d'acte ne suffit donc pas pour ce département : il faut aussi la langue, déduite de la période puis contrôlée sur une page.
 - Pour l'essai de 20 pages, Strasbourg 1831 convient à un modèle français. Surbourg 1732-1778 est probablement en latin [H].
+
+---
+
+## 6. Essai de bout en bout, 20 pages (M1, tâche 1c, 30/12/2026)
+
+Registres : Strasbourg, naissances 1831, pages 1 à 13 (`ark:/78665/2099051`, sans cote) et Saint-Nabor, décès 1855, pages 1 à 7 (`ark:/78665/2072646`, cote `4 E 428 /6`). Modèle : [ManuMcFondue v4](https://zenodo.org/records/10886224), CC BY 4.0.
+
+### 6.1 Critères
+
+| critère | résultat [P] |
+|---|---|
+| énumération, image, MD, purge | 20 pages validées, 20 images purgées (24,1 Mo) |
+| en-tête complet avec `diffusion` | 20 sur 20, toutes `publiable` |
+| SHA-256 vérifié avant purge | 20 sur 20 ; une purge lancée avant validation n'a rien supprimé |
+| `kill -9` pendant le téléchargement | tué à 9 images, 11 demandées ensuite : ni doublon ni trou |
+| `kill -9` pendant la transcription | tué 2 fois, reprise à la page interrompue |
+| nouveau `fetch` après purge | aucune image redemandée |
+| débit | 5,53 s au minimum entre deux départs, 7,60 s en moyenne (13 écarts mesurés au second passage) |
+| blocage | aucun |
+
+### 6.2 Limites de la transcription
+
+- **Noms propres peu fiables.** Sur la page 3 de Saint-Nabor, lue à l'œil, 2 patronymes de défunts sur 4 sont exacts en marge : Jetter devient « Petter », Sutter devient « Suter ». Ce n'est pas une mesure d'erreur, qui relève de M3.
+- **La confiance ne reflète pas la qualité** : cette même page affiche 0,85.
+- **Ordre de lecture mélangé.** Les vues montrent deux pages côte à côte, et certaines lignes de gauche et de droite sont fusionnées.
+- **Lignes perdues.** Kraken en a ignoré 52 sur les 15 pages où le compte est relevé, dont 24 sur un formulaire vierge en petits caractères. Le journal les signale, le MD non.
+- **Feuillets insérés.** La page 4 de Strasbourg est une traduction allemande de 1944, dactylographiée et collée dans le registre de 1831 : le modèle n'en tire rien. Sa valeur `diffusion` suit la date du registre, pas celle du feuillet.
+
+### 6.3 Durées
+
+La transcription prend environ 40 s par page sur un cœur, contre 7,6 s pour le téléchargement : c'est elle qui limite le volume. Pour 1 000 pages, compter environ 11 h de transcription et 2 h de téléchargement.

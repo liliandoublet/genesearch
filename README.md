@@ -102,6 +102,17 @@ des sites est dans `RECON.md`, les licences dans `LICENCES.md`.
 | `adapters/` | un module par département |
 | `config/domains.yaml` | domaines autorisés, licence et délai entre requêtes |
 
+```bash
+python cli.py fetch 67 --registre ark:/78665/2099051=1-13   # images, reprise automatique
+python cli.py transcribe 67 --modele modeles/ManuMcFondue.mlmodel
+python cli.py verify 67                                     # valide les pages transcrites
+python cli.py purge 67                                      # supprime les images validées
+python cli.py report 67
+```
+
+Lancer ces commandes dans l'environnement du projet (`source .venv/bin/activate`). Le modèle
+Kraken se télécharge sur <https://zenodo.org/records/10886224>.
+
 Tesseract s'installe à part (`sudo apt install tesseract-ocr tesseract-ocr-fra`), Kraken avec
 `uv sync --extra htr`. Cette chaîne n'utilise pas PostgreSQL ; le registre des sources ci-dessus est
 antérieur et reste en place.
