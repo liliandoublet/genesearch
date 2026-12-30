@@ -87,6 +87,25 @@ Tout est écrit sous `data/`, qui n'est pas versionné :
 
 Une couche ne modifie jamais la précédente : chaque étape produit de nouveaux fichiers.
 
+## Chaîne de numérisation (socle)
+
+Télécharge les vues d'un registre, les transcrit en Markdown, puis supprime les images. Le détail
+des sites est dans `RECON.md`, les licences dans `LICENCES.md`.
+
+| module | rôle |
+|---|---|
+| `core/client.py` | seul point d'accès au réseau : débit, robots.txt, arrêt sur blocage |
+| `core/robots.py`, `core/antibot.py` | règles d'accès des sites et détection des refus |
+| `core/queue.py` | file SQLite par département, clé `(dept, ark, page)` |
+| `core/store.py` | écriture atomique, reprise après arrêt, validation et purge |
+| `core/ocr.py`, `core/md.py` | transcription et fichiers Markdown |
+| `adapters/` | un module par département |
+| `config/domains.yaml` | domaines autorisés, licence et délai entre requêtes |
+
+Tesseract s'installe à part (`sudo apt install tesseract-ocr tesseract-ocr-fra`), Kraken avec
+`uv sync --extra htr`. Cette chaîne n'utilise pas PostgreSQL ; le registre des sources ci-dessus est
+antérieur et reste en place.
+
 ## Démonstration (jalon 1)
 
 ```bash

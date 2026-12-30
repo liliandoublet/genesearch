@@ -206,3 +206,11 @@ Un lien indexé associe l'ARK 1996795 (Lingolsheim) à l'image `FRAD067_0098NUM3
 - L'URL `/manifest` d'une notice sans images renvoie la page HTML sans défi. S'en servir pour parcourir l'arborescence reviendrait à passer par une faille d'Anubis : exclu.
 - **Pour M1, ce n'est pas bloquant** : les ARK ci-dessus suffisent aux 20 pages sur 2 registres.
 - **Pour un lot de masse, ça l'est.** Il faut demander aux Archives d'Alsace la liste des ARK (export EAD ou CSV), avec l'accord écrit déjà recommandé.
+
+### 5.8 Langue et écriture : à prévoir avant l'OCR
+
+[P] La page 2 du registre 2023531 (Niederbetschdorf, 1810) est rédigée en **allemand, en écriture Kurrent**, sous une page de garde imprimée en français. Un modèle Kraken entraîné sur du français n'y donnera rien d'exploitable.
+
+- Repère du jalon 0 pour l'Alsace : allemand surtout de 1793 à 1810 et de 1871 à 1919, français de 1810 à 1871, latin ou allemand dans les registres paroissiaux avant 1793.
+- Le routage par type d'acte ne suffit donc pas pour ce département : il faut aussi la langue, déduite de la période puis contrôlée sur une page.
+- Pour l'essai de 20 pages, Strasbourg 1831 convient à un modèle français. Surbourg 1732-1778 est probablement en latin [H].

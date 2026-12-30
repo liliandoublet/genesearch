@@ -1,0 +1,426 @@
+{
+ "attribution": "Archives d'Alsace Site de Strasbourg",
+ "related": "https://archives67.alsace.eu/ark:/78665/2023531",
+ "@context": "http://iiif.io/api/presentation/2/context.json",
+ "@type": "sc:Manifest",
+ "@id": "https://archives67.alsace.eu/ark:/78665/2023531/manifest",
+ "label": "1810  - (1810) ",
+ "metadata": [
+  {
+   "label": "Présentation du contenu",
+   "value": "<p class=\"arc_firstp\">Original en mairie.</p>"
+  },
+  {
+   "label": "Importance matérielle",
+   "value": "9"
+  },
+  {
+   "label": "Lieu",
+   "value": "NIEDERBETSCHDORF"
+  },
+  {
+   "label": "Contexte",
+   "value": "Registres paroissiaux et documents d’état civil de la commune de Niederbetschdorf > Etat civil > Registres d'état civil > Décès > 1793-1821"
+  }
+ ],
+ "license": "Licence ouverte 2.0 Etalab",
+ "ligeoReUseProfil": {
+  "content": "<p><span>Vous déclarez avoir pris connaissance et avoir accepté les </span><a href=\"https://archives.bas-rhin.fr/media/173055/Licence-ouverte-202.pdf\">conditions générales de réutilisation</a><span> (licence 2.0 Etalab) détenues par le Service des Archives d’Alsace, site de Strasbourg.</span></p>",
+  "download": 2,
+  "manifestDownloadable": true
+ },
+ "ligeoIsIndexable": false,
+ "service": {
+  "@context": "https://iiif.io/api/search/1/context.json",
+  "@id": "https://archives67.alsace.eu/ark:/78665/2023531/iiif/search",
+  "profile": "https://iiif.io/api/search/1/search"
+ },
+ "sequences": [
+  {
+   "@id": "https://archives67.alsace.eu/ark:/78665/2023531/dao/0",
+   "@type": "sc:Sequence",
+   "label": "1810  - (1810) ",
+   "canvases": [
+    {
+     "@id": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/1",
+     "@type": "sc:Canvas",
+     "label": "Image 1 sur 9",
+     "width": 3808,
+     "height": 3296,
+     "ligeoPermalink": "https://archives67.alsace.eu/ark:/78665/2023531/img:FRAD067_0098NUM97001010_1",
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_1.jpg",
+       "motivation": "sc:painting",
+       "resource": {
+        "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_1.jpg",
+        "@type": "dctypes:Image",
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://archives67.alsace.eu/iiif/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_1.jpg",
+         "profile": "https://iiif.io/api/image/2/level1.json"
+        },
+        "format": "image/jpeg",
+        "width": 3808,
+        "height": 3296
+       },
+       "on": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/1"
+      }
+     ],
+     "ligeoRestrictedAccess": false,
+     "ligeoIsSearchable": false,
+     "ligeoIsRelevant": true,
+     "ligeoIsSelected": true,
+     "ligeoClasseur": {
+      "strImageBase": "FRAD067_0098NUM97001010_1",
+      "strImageDir": "images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010",
+      "curTag": "dao",
+      "curTagnum": 0,
+      "notice_id": "239560",
+      "ark": "/ark:/78665/2023531",
+      "unitid": "",
+      "eadid": "FRAD067_LIGEO-1792356"
+     },
+     "ligeoMediaPath": "/data/files/ad67.diffusion/images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_1.jpg"
+    },
+    {
+     "@id": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/2",
+     "@type": "sc:Canvas",
+     "label": "Image 2 sur 9",
+     "width": 3808,
+     "height": 3296,
+     "ligeoPermalink": "https://archives67.alsace.eu/ark:/78665/2023531/img:FRAD067_0098NUM97001010_2",
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_2.jpg",
+       "motivation": "sc:painting",
+       "resource": {
+        "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_2.jpg",
+        "@type": "dctypes:Image",
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://archives67.alsace.eu/iiif/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_2.jpg",
+         "profile": "https://iiif.io/api/image/2/level1.json"
+        },
+        "format": "image/jpeg",
+        "width": 3808,
+        "height": 3328
+       },
+       "on": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/2"
+      }
+     ],
+     "ligeoRestrictedAccess": false,
+     "ligeoIsSearchable": false,
+     "ligeoIsRelevant": true,
+     "ligeoClasseur": {
+      "strImageBase": "FRAD067_0098NUM97001010_2",
+      "strImageDir": "images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010",
+      "curTag": "dao",
+      "curTagnum": 0,
+      "notice_id": "239560",
+      "ark": "/ark:/78665/2023531",
+      "unitid": "",
+      "eadid": "FRAD067_LIGEO-1792356"
+     },
+     "ligeoMediaPath": "/data/files/ad67.diffusion/images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_2.jpg"
+    },
+    {
+     "@id": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/3",
+     "@type": "sc:Canvas",
+     "label": "Image 3 sur 9",
+     "width": 3808,
+     "height": 3296,
+     "ligeoPermalink": "https://archives67.alsace.eu/ark:/78665/2023531/img:FRAD067_0098NUM97001010_3",
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_3.jpg",
+       "motivation": "sc:painting",
+       "resource": {
+        "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_3.jpg",
+        "@type": "dctypes:Image",
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://archives67.alsace.eu/iiif/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_3.jpg",
+         "profile": "https://iiif.io/api/image/2/level1.json"
+        },
+        "format": "image/jpeg",
+        "width": 3808,
+        "height": 3328
+       },
+       "on": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/3"
+      }
+     ],
+     "ligeoRestrictedAccess": false,
+     "ligeoIsSearchable": false,
+     "ligeoIsRelevant": true,
+     "ligeoClasseur": {
+      "strImageBase": "FRAD067_0098NUM97001010_3",
+      "strImageDir": "images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010",
+      "curTag": "dao",
+      "curTagnum": 0,
+      "notice_id": "239560",
+      "ark": "/ark:/78665/2023531",
+      "unitid": "",
+      "eadid": "FRAD067_LIGEO-1792356"
+     },
+     "ligeoMediaPath": "/data/files/ad67.diffusion/images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_3.jpg"
+    },
+    {
+     "@id": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/4",
+     "@type": "sc:Canvas",
+     "label": "Image 4 sur 9",
+     "width": 3808,
+     "height": 3296,
+     "ligeoPermalink": "https://archives67.alsace.eu/ark:/78665/2023531/img:FRAD067_0098NUM97001010_4",
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_4.jpg",
+       "motivation": "sc:painting",
+       "resource": {
+        "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_4.jpg",
+        "@type": "dctypes:Image",
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://archives67.alsace.eu/iiif/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_4.jpg",
+         "profile": "https://iiif.io/api/image/2/level1.json"
+        },
+        "format": "image/jpeg",
+        "width": 3808,
+        "height": 3328
+       },
+       "on": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/4"
+      }
+     ],
+     "ligeoRestrictedAccess": false,
+     "ligeoIsSearchable": false,
+     "ligeoIsRelevant": true,
+     "ligeoClasseur": {
+      "strImageBase": "FRAD067_0098NUM97001010_4",
+      "strImageDir": "images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010",
+      "curTag": "dao",
+      "curTagnum": 0,
+      "notice_id": "239560",
+      "ark": "/ark:/78665/2023531",
+      "unitid": "",
+      "eadid": "FRAD067_LIGEO-1792356"
+     },
+     "ligeoMediaPath": "/data/files/ad67.diffusion/images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_4.jpg"
+    },
+    {
+     "@id": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/5",
+     "@type": "sc:Canvas",
+     "label": "Image 5 sur 9",
+     "width": 3808,
+     "height": 3296,
+     "ligeoPermalink": "https://archives67.alsace.eu/ark:/78665/2023531/img:FRAD067_0098NUM97001010_5",
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_5.jpg",
+       "motivation": "sc:painting",
+       "resource": {
+        "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_5.jpg",
+        "@type": "dctypes:Image",
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://archives67.alsace.eu/iiif/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_5.jpg",
+         "profile": "https://iiif.io/api/image/2/level1.json"
+        },
+        "format": "image/jpeg",
+        "width": 3808,
+        "height": 3328
+       },
+       "on": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/5"
+      }
+     ],
+     "ligeoRestrictedAccess": false,
+     "ligeoIsSearchable": false,
+     "ligeoIsRelevant": true,
+     "ligeoClasseur": {
+      "strImageBase": "FRAD067_0098NUM97001010_5",
+      "strImageDir": "images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010",
+      "curTag": "dao",
+      "curTagnum": 0,
+      "notice_id": "239560",
+      "ark": "/ark:/78665/2023531",
+      "unitid": "",
+      "eadid": "FRAD067_LIGEO-1792356"
+     },
+     "ligeoMediaPath": "/data/files/ad67.diffusion/images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_5.jpg"
+    },
+    {
+     "@id": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/6",
+     "@type": "sc:Canvas",
+     "label": "Image 6 sur 9",
+     "width": 3808,
+     "height": 3296,
+     "ligeoPermalink": "https://archives67.alsace.eu/ark:/78665/2023531/img:FRAD067_0098NUM97001010_6",
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_6.jpg",
+       "motivation": "sc:painting",
+       "resource": {
+        "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_6.jpg",
+        "@type": "dctypes:Image",
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://archives67.alsace.eu/iiif/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_6.jpg",
+         "profile": "https://iiif.io/api/image/2/level1.json"
+        },
+        "format": "image/jpeg",
+        "width": 3808,
+        "height": 3328
+       },
+       "on": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/6"
+      }
+     ],
+     "ligeoRestrictedAccess": false,
+     "ligeoIsSearchable": false,
+     "ligeoIsRelevant": true,
+     "ligeoClasseur": {
+      "strImageBase": "FRAD067_0098NUM97001010_6",
+      "strImageDir": "images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010",
+      "curTag": "dao",
+      "curTagnum": 0,
+      "notice_id": "239560",
+      "ark": "/ark:/78665/2023531",
+      "unitid": "",
+      "eadid": "FRAD067_LIGEO-1792356"
+     },
+     "ligeoMediaPath": "/data/files/ad67.diffusion/images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_6.jpg"
+    },
+    {
+     "@id": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/7",
+     "@type": "sc:Canvas",
+     "label": "Image 7 sur 9",
+     "width": 3808,
+     "height": 3296,
+     "ligeoPermalink": "https://archives67.alsace.eu/ark:/78665/2023531/img:FRAD067_0098NUM97001010_7",
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_7.jpg",
+       "motivation": "sc:painting",
+       "resource": {
+        "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_7.jpg",
+        "@type": "dctypes:Image",
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://archives67.alsace.eu/iiif/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_7.jpg",
+         "profile": "https://iiif.io/api/image/2/level1.json"
+        },
+        "format": "image/jpeg",
+        "width": 3808,
+        "height": 3328
+       },
+       "on": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/7"
+      }
+     ],
+     "ligeoRestrictedAccess": false,
+     "ligeoIsSearchable": false,
+     "ligeoIsRelevant": true,
+     "ligeoClasseur": {
+      "strImageBase": "FRAD067_0098NUM97001010_7",
+      "strImageDir": "images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010",
+      "curTag": "dao",
+      "curTagnum": 0,
+      "notice_id": "239560",
+      "ark": "/ark:/78665/2023531",
+      "unitid": "",
+      "eadid": "FRAD067_LIGEO-1792356"
+     },
+     "ligeoMediaPath": "/data/files/ad67.diffusion/images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_7.jpg"
+    },
+    {
+     "@id": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/8",
+     "@type": "sc:Canvas",
+     "label": "Image 8 sur 9",
+     "width": 3808,
+     "height": 3296,
+     "ligeoPermalink": "https://archives67.alsace.eu/ark:/78665/2023531/img:FRAD067_0098NUM97001010_8",
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_8.jpg",
+       "motivation": "sc:painting",
+       "resource": {
+        "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_8.jpg",
+        "@type": "dctypes:Image",
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://archives67.alsace.eu/iiif/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_8.jpg",
+         "profile": "https://iiif.io/api/image/2/level1.json"
+        },
+        "format": "image/jpeg",
+        "width": 3808,
+        "height": 3328
+       },
+       "on": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/8"
+      }
+     ],
+     "ligeoRestrictedAccess": false,
+     "ligeoIsSearchable": false,
+     "ligeoIsRelevant": true,
+     "ligeoClasseur": {
+      "strImageBase": "FRAD067_0098NUM97001010_8",
+      "strImageDir": "images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010",
+      "curTag": "dao",
+      "curTagnum": 0,
+      "notice_id": "239560",
+      "ark": "/ark:/78665/2023531",
+      "unitid": "",
+      "eadid": "FRAD067_LIGEO-1792356"
+     },
+     "ligeoMediaPath": "/data/files/ad67.diffusion/images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_8.jpg"
+    },
+    {
+     "@id": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/9",
+     "@type": "sc:Canvas",
+     "label": "Image 9 sur 9",
+     "width": 3808,
+     "height": 3296,
+     "ligeoPermalink": "https://archives67.alsace.eu/ark:/78665/2023531/img:FRAD067_0098NUM97001010_9",
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_9.jpg",
+       "motivation": "sc:painting",
+       "resource": {
+        "@id": "https://archives67.alsace.eu/archive/download?file=https%3A%2F%2Farchives67.alsace.eu%2Fdata%2Ffiles%2Fad67.diffusion%2Fimages%2FFRAD067_0098NUM%2FFRAD067_0098NUM970%2FFRAD067_0098NUM97001010%2FFRAD067_0098NUM97001010_9.jpg",
+        "@type": "dctypes:Image",
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://archives67.alsace.eu/iiif/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_9.jpg",
+         "profile": "https://iiif.io/api/image/2/level1.json"
+        },
+        "format": "image/jpeg",
+        "width": 3808,
+        "height": 3328
+       },
+       "on": "https://archives67.alsace.eu/ark:/78665/2023531/canvas/0/9"
+      }
+     ],
+     "ligeoRestrictedAccess": false,
+     "ligeoIsSearchable": false,
+     "ligeoIsRelevant": true,
+     "ligeoClasseur": {
+      "strImageBase": "FRAD067_0098NUM97001010_9",
+      "strImageDir": "images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010",
+      "curTag": "dao",
+      "curTagnum": 0,
+      "notice_id": "239560",
+      "ark": "/ark:/78665/2023531",
+      "unitid": "",
+      "eadid": "FRAD067_LIGEO-1792356"
+     },
+     "ligeoMediaPath": "/data/files/ad67.diffusion/images/FRAD067_0098NUM/FRAD067_0098NUM970/FRAD067_0098NUM97001010/FRAD067_0098NUM97001010_9.jpg"
+    }
+   ]
+  }
+ ]
+}

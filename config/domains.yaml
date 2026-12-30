@@ -1,0 +1,20 @@
+# Un domaine absent de ce fichier, inactif ou sous licence « unknown » est refusé.
+# `delai` est le minimum en secondes entre deux requêtes ; un Crawl-delay plus long l'emporte.
+# `gigue` est l'aléa maximal ajouté au délai.
+archives67.alsace.eu:
+  dept: "67"
+  licence: LO-2.0
+  redevance: false
+  delai: 5.0
+  gigue: 1.5
+  adapter: bas_rhin
+  actif: true
+
+archivesenligne1.archives-isere.fr:
+  dept: "38"
+  licence: REG-38-2010 # règlement du 24/09/2010, pas la Licence Ouverte
+  redevance: false # usage interne non commercial
+  delai: 5.0
+  gigue: 1.5
+  adapter: arko # à confirmer
+  actif: false # protection anti-robot ; attendre la réponse des Archives
