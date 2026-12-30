@@ -238,10 +238,27 @@ Registres : Strasbourg, naissances 1831, pages 1 à 13 (`ark:/78665/2099051`, sa
 
 - **Noms propres peu fiables.** Sur la page 3 de Saint-Nabor, lue à l'œil, 2 patronymes de défunts sur 4 sont exacts en marge : Jetter devient « Petter », Sutter devient « Suter ». Ce n'est pas une mesure d'erreur, qui relève de M3.
 - **La confiance ne reflète pas la qualité** : cette même page affiche 0,85.
-- **Ordre de lecture mélangé.** Les vues montrent deux pages côte à côte, et certaines lignes de gauche et de droite sont fusionnées.
+- **Ordre de lecture parfois mélangé** entre la page de gauche et celle de droite : voir 6.4.
 - **Lignes perdues.** Kraken en a ignoré 52 sur les 15 pages où le compte est relevé, dont 24 sur un formulaire vierge en petits caractères. Le journal les signale, le MD non.
 - **Feuillets insérés.** La page 4 de Strasbourg est une traduction allemande de 1944, dactylographiée et collée dans le registre de 1831 : le modèle n'en tire rien. Sa valeur `diffusion` suit la date du registre, pas celle du feuillet.
 
 ### 6.3 Durées
 
 La transcription prend environ 40 s par page sur un cœur, contre 7,6 s pour le téléchargement : c'est elle qui limite le volume. Pour 1 000 pages, compter environ 11 h de transcription et 2 h de téléchargement.
+
+### 6.4 Découpe des doubles pages
+
+Les 20 mêmes images ont été retéléchargées, transcrites avec et sans découpe, puis purgées [P]. La reliure est trouvée sur les 19 doubles pages ; la page simple reste entière.
+
+| mesure | sans découpe | avec découpe |
+|---|---|---|
+| vues où gauche et droite se mélangent | 6 sur 19 (46 lignes sur 2 141) | 0 |
+| lignes à cheval sur la reliure | 1 sur 2 147 | 0 |
+| lignes ignorées par Kraken | 57 | 63 |
+| noms exacts | 20 sur 51 | 22 sur 51 |
+| noms approchants (similarité ≥ 0,75) | 37 sur 51 | 38 sur 51 |
+
+- **La découpe corrige l'ordre de lecture, pas la lecture des noms.** Cinq noms gagnés, trois perdus : l'écart n'est pas significatif.
+- Noms relevés à l'œil sur 5 vues avant de lire le nouveau texte, sans relecture par un paléographe. Seuls les noms bien lisibles sont comptés : le score réel est sans doute plus bas.
+- Le rapprochement approximatif se trompe dans environ 5 % des cas (10 faux sur 186 noms absents de la page).
+- **La limite est donc le modèle de lecture**, à comparer avec d'autres en M3.
