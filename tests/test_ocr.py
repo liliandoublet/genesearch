@@ -13,6 +13,7 @@ from core.modeles import TypeDocument
 from core.ocr import (
     ErreurOcr,
     Moteur,
+    MoteurAbsent,
     choisir_moteur,
     lire_alto,
     lire_tsv,
@@ -92,29 +93,31 @@ def test_lecture_tsv_vide() -> None:
 
 
 def test_manuscrit_sans_modele_refuse(tmp_path: Path) -> None:
-    with pytest.raises(ErreurOcr, match="modèle Kraken"):
+    with pytest.raises(MoteurAbsent, match="modèle Kraken"):
         transcrire(tmp_path / "a.jpg", TypeDocument.NAISSANCE)
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="script shell")
 def test_kraken_lance_sur_l_image_pretraitee(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
     """Faux Kraken : vérifie l'appel, pas la qualité du vrai moteur."""
     (tmp_path / "alto.xml").write_bytes(ALTO)
     faux = tmp_path / "kraken"
     faux.write_text(
-        f'#!/bin/sh\necho "$@" > {tmp_path}/appel\ncp {tmp_path}/alto.xml "$5"\n',
+        f'#!/bin/sh\necho "$@" > {tmp_path}/appel\ncp {tmp_path}/alto.xml "$4"\n'
+        'echo "Polygonizer failed on line 0" >&2\n',
         encoding="utf-8",
     )
     faux.chmod(faux.stat().st_mode | stat.S_IXUSR)
     monkeypatch.setenv("PATH", f"{tmp_path}:/usr/bin:/bin")
     (tmp_path / "a.jpg").write_bytes(jpeg(page()))
-    resultat = transcrire(
-        tmp_path / "a.jpg", TypeDocument.PAROISSIAL, tmp_path / "francais.mlmodel"
-    )
+    modele = tmp_path / "francais.mlmodel"
+    modele.touch()
+    resultat = transcrire(tmp_path / "a.jpg", TypeDocument.PAROISSIAL, modele)
     assert (resultat.moteur, resultat.modele) == (Moteur.KRAKEN, "francais")
     assert resultat.texte.startswith("L'an mil")
+    assert "1 ligne(s) ignorée(s)" in caplog.text
     assert "segment --baseline ocr --model" in (tmp_path / "appel").read_text()
 
 

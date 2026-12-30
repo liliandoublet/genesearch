@@ -12,3 +12,6 @@ __pycache__/
 .ipynb_checkpoints/
 dist/
 build/
+
+# Modèles OCR téléchargés
+modeles/

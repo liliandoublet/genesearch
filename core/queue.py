@@ -2,11 +2,12 @@
 
 Une page suit le trajet ``pending -> fetched -> transcribed -> ok``. Le fetch et l'OCR sont deux
 processus séparés qui ne partagent que cette base : l'arrêt de l'un ne touche pas l'autre.
-Lancer un seul processus par étage.
+``etage_exclusif`` garantit un seul processus par étage.
 """
 
 import sqlite3
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextlib import closing, contextmanager
 from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
@@ -186,6 +187,22 @@ class File:
         lignes = self._base.execute("SELECT etat, count(*) AS n FROM page GROUP BY etat")
         comptes = {ligne["etat"]: ligne["n"] for ligne in lignes}
         return {etat: comptes.get(etat, 0) for etat in Etat}
+
+
+class EtageOccupe(Exception):
+    """Un autre processus exécute déjà cet étage pour ce département."""
+
+
+@contextmanager
+def etage_exclusif(chemin: Path) -> Iterator[None]:
+    """Verrou tenu par une transaction SQLite : le système le libère même après un kill -9."""
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(chemin, timeout=0, isolation_level=None)) as base:
+        try:
+            base.execute("BEGIN EXCLUSIVE")
+        except sqlite3.OperationalError as erreur:
+            raise EtageOccupe(f"{chemin.stem} est déjà en cours") from erreur
+        yield
 
 
 def _maintenant() -> str:

@@ -6,6 +6,7 @@ confiance n'écarte une page : le score sert seulement à pondérer la recherche
 
 import csv
 import io
+import logging
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -18,6 +19,8 @@ import cv2
 import numpy as np
 
 from core.modeles import TypeDocument
+
+journal = logging.getLogger("genesearch.ocr")
 
 ANGLE_MAX = 5.0
 DELAI_OCR = 1800.0
@@ -35,6 +38,10 @@ _IMPRIMES = frozenset({TypeDocument.RECENSEMENT, TypeDocument.TABLE_DECENNALE})
 
 class ErreurOcr(Exception):
     """Image illisible, moteur absent ou en échec."""
+
+
+class MoteurAbsent(ErreurOcr):
+    """Moteur ou modèle manquant : aucune page ne peut être traitée."""
 
 
 @dataclass(frozen=True)
@@ -90,8 +97,8 @@ def transcrire(
 ) -> Transcription:
     """Transcrit une image brute avec le moteur imposé par le type de document."""
     moteur = choisir_moteur(type_)
-    if moteur is Moteur.KRAKEN and modele_kraken is None:
-        raise ErreurOcr("un modèle Kraken est nécessaire pour un type manuscrit")
+    if moteur is Moteur.KRAKEN and (modele_kraken is None or not modele_kraken.exists()):
+        raise MoteurAbsent(f"modèle Kraken nécessaire pour un type manuscrit : {modele_kraken}")
     with tempfile.TemporaryDirectory(prefix="genesearch-") as dossier:
         entree = Path(dossier) / "page.png"
         succes, png = cv2.imencode(".png", pretraiter(image.read_bytes()))
@@ -105,7 +112,7 @@ def transcrire(
         alto = Path(dossier) / "page.xml"
         _executer(
             [
-                *("kraken", "--alto", "--raise-on-error", "-i", str(entree), str(alto)),
+                *("kraken", "--alto", "-i", str(entree), str(alto)),
                 *("segment", "--baseline", "ocr", "--model", str(modele_kraken)),
             ]
         )
@@ -164,9 +171,12 @@ def _executer(commande: list[str]) -> str:
             commande, capture_output=True, encoding="utf-8", errors="replace", timeout=DELAI_OCR
         )
     except FileNotFoundError as erreur:
-        raise ErreurOcr(f"{commande[0]} n'est pas installé") from erreur
+        raise MoteurAbsent(f"{commande[0]} n'est pas installé") from erreur
     except subprocess.TimeoutExpired as erreur:
         raise ErreurOcr(f"{commande[0]} : délai dépassé") from erreur
+    # Kraken saute une ligne dont le contour est invalide et lit le reste de la page.
+    if perdues := resultat.stderr.count("Polygonizer failed"):
+        journal.warning("%s : %d ligne(s) ignorée(s), contour invalide", commande[0], perdues)
     if resultat.returncode != 0:
         raise ErreurOcr(f"{commande[0]} : {resultat.stderr.strip()[-500:]}")
     return resultat.stdout

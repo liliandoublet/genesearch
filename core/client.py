@@ -6,6 +6,7 @@ des blocages. Un seul appel à la fois par domaine.
 """
 
 import asyncio
+import logging
 import random
 import sqlite3
 import time
@@ -25,6 +26,8 @@ from curl_cffi.requests import AsyncSession
 from core.antibot import Blocked, RateLimited, is_blocked
 from core.config import Domaine, exiger_domaine
 from core.robots import CacheRobots, InterditParRobots
+
+journal = logging.getLogger("genesearch.client")
 
 USER_AGENT = "genesearch/0.1 (robot de recherche genealogique, usage interne)"
 ESSAIS = 4
@@ -177,6 +180,7 @@ class Client:
         raise echec
 
     async def _envoyer(self, url: str, hote: str) -> Reponse:
+        journal.info("GET %s", url)
         brute = await self._session.get(
             url,
             headers={"User-Agent": USER_AGENT},
