@@ -301,6 +301,23 @@ Conséquence : garder les deux lectures dans l'index, et ne jamais présenter un
 - McCATMuS n'a pas été testé : Zenodo a refusé le téléchargement (HTTP 429) à chaque essai.
 - Autre piste, non testée : une [étude de 2026](https://www.researchsquare.com/article/rs-9353651/v1) (prépublication) sur 370 actes de décès français donne 3,5 % d'erreur à GPT-4o, 6,0 % à Qwen3-VL 30B et 29,5 % à Transkribus [S].
 
-### 7.4 Incident
+### 7.4 Grands modèles généralistes : Claude
+
+Les 19 mêmes actes, lus une seule fois chacun, à l'aveugle, sans les noms attendus ni les autres transcriptions [P].
+
+| mesure | Teklia | Claude Haiku 5.5 | Claude Sonnet 5.6 | Claude Opus 5.6 |
+|---|---|---|---|---|
+| noms exacts | 27 / 51 | 42 / 51 | **49 / 51** | **49 / 51** |
+| noms approchants (≥ 0,75) | 43 / 51 | 44 / 51 | 51 / 51 | 51 / 51 |
+| âges et métiers justes | 56 / 58 | 46 / 58 | **58 / 58** | 57 / 58 |
+| faux rapprochements | 3 / 186 | 7 / 186 | 3 / 186 | 4 / 186 |
+
+- **Biais important** : la vérité a été relevée par Claude lui-même (Opus 5.6). L'écart entre modèles Claude et les autres est donc à confirmer par une relecture humaine.
+- Coût estimé de Sonnet 5.6 : 25 à 50 $ pour 1 000 vues de 4 actes, selon l'usage ou non du mode différé (moitié prix). Opus : le double. Estimation à partir de ~2 200 jetons lus et ~700 écrits par acte, à mesurer sur un vrai lot.
+- Les images partent chez un prestataire : à accorder avec les conditions des Archives, et à exclure pour les pages `interne` sans décision explicite.
+- Gemini et GPT n'ont pas été essayés : il faut un compte payant.
+- Sur les registres paroissiaux d'avant 1800, la fiche de Teklia place son modèle devant Claude Opus 4.5 (7,19 % contre 14,17 % d'erreur sur 1750-1800) [S]. Non vérifié sur nos pages ni avec les modèles Claude récents.
+
+### 7.5 Incident
 
 `archives67.alsace.eu` a répondu 503 à quatre requêtes espacées sur robots.txt, à 12 h 46 UTC. Le client s'est arrêté seul. L'essai a utilisé les images déjà préparées en 6.4.
